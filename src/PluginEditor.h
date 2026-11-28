@@ -5,6 +5,7 @@
  * pitch stick and the mod wheel. */
 #pragma once
 #include "PluginProcessor.h"
+#include "SectionZoom.h"
 #include "ui/Controls.h"
 
 class NiqueEditor : public juce::AudioProcessorEditor, private juce::Timer
@@ -35,6 +36,7 @@ public:
         std::vector<Text> texts;
         std::vector<std::pair<juce::Line<float>, juce::Line<float>>> arrows;
         bool compact = false;
+        szoom::Sharp sharp;                  /* (the section zoom: under it, the page's picture at most so large) */
         void dropCache() { cache = juce::Image(); }
         ~Page() override { deleteAllChildren(); }
         void paint(juce::Graphics &) override;
@@ -55,6 +57,8 @@ private:
     nq::Look look;
     nq::UiState ui;
     Page page;
+    szoom::Driver zoom{*this, page, (float)W, (float)H, juce::Colours::white, juce::Colours::white, &page.sharp};   /* (the section zoom) */
+    std::vector<szoom::Section> zoomSections() const;
     juce::RangedAudioParameter *inHand = nullptr;
     struct Header;
     Header *header = nullptr;            /* (the page's) */
