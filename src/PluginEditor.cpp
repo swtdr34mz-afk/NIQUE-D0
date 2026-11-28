@@ -70,8 +70,10 @@ static String hintFor(int cfg, int wave)
 /* ======================================================================================== the page === */
 void NiqueEditor::Page::paint(Graphics &g)
 {
-    const float sc = jlimit(1.0f, 6.0f, (float)g.getInternalContext().getPhysicalPixelScaleFactor());
-    if (!cache.isValid() || std::fabs(sc - cacheScale) > 0.02f) {
+    /* (under the section zoom: the picture at most about 24 megapixels; the controls on it stay sharp) */
+    const float phys = (float)g.getInternalContext().getPhysicalPixelScaleFactor();
+    const float sc = jlimit(1.0f, 6.0f, sharp.fullCapped(phys, (float)getWidth(), (float)getHeight()));
+    if (!cache.isValid() || (!sharp.moving && std::fabs(sc - cacheScale) > 0.02f)) {
         cacheScale = sc;
         cache = Image(Image::RGB, (int)std::ceil((float)getWidth() * sc), (int)std::ceil((float)getHeight() * sc), false);
         Graphics cg(cache);
@@ -202,6 +204,8 @@ void NiqueEditor::place(bool compact)
     const float kept = proc.uiScale.load() < 0.0f ? (float)winsize::last(compact ? "NIQUE-D0-compact" : "NIQUE-D0", -1.0) : proc.uiScale.load();
     sized = false;
     page.setSize(w, h);
+    zoom.setPanelSize((float)w, (float)h);   /* (the section zoom: this layout's sections) */
+    zoom.setSections(zoomSections());
     header->setBounds(0, 0, w, compact ? 112 : 64);
     proc.uiLayout = compact ? 1 : 0;
     float fit = 1.0f;
@@ -476,6 +480,7 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
 NiqueEditor::~NiqueEditor()
 {
     stopTimer();
+    zoom.setSections({});                    /* (its names first: the page deletes what is left on it) */
     page.deleteAllChildren();
     setLookAndFeel(nullptr);
 }
@@ -483,7 +488,7 @@ NiqueEditor::~NiqueEditor()
 void NiqueEditor::resized()
 {
     float s = (float)getWidth() / (float)(page.compact ? WC : W);
-    page.setTransform(AffineTransform::scale(s));
+    zoom.resized();                          /* (the page's scale, or the zoomed section's) */
     if (!sized)
         return;
     proc.uiScale = s;
@@ -582,3 +587,17 @@ void NiqueEditor::saveProgram()
 }
 
 juce::AudioProcessorEditor *NiqueProcessor::createEditor() { return new NiqueEditor(*this); }
+
+/* the section zoom's sections (this layout's): each field and the darker tab with its name on the top edge (drawSection) */
+std::vector<szoom::Section> NiqueEditor::zoomSections() const
+{
+    std::vector<szoom::Section> v;
+    auto f = font(Face::logo, 17.0f).withExtraKerningFactor(0.05f);
+    for (auto &s : page.sections)
+        if (!s.sub && s.title.isNotEmpty()) {
+            auto r = page.compact ? s.rc : s.r;
+            float w = GlyphArrangement::getStringWidth(f, s.title) + 20.0f;
+            v.push_back({r, Rectangle<float>(r.getX() + 10.0f, r.getY() - 1.0f, w + 16.0f, 22.0f)});
+        }
+    return v;
+}

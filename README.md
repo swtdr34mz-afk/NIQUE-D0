@@ -68,6 +68,8 @@ Unzip `NIQUED0-Windows.zip` and copy `NIQUE D0.vst3` to `C:\Program Files\Common
 
 **Linux (Bitwig, Reaper, Ardour, ...):** Die `.tar.gz` entpacken. `NIQUE D0.vst3` nach `~/.vst3/` kopieren, `NIQUE D0.lv2` nach `~/.lv2/`. Die App `NIQUE D0` startet auch ohne DAW. 64 Bit, gebaut auf Ubuntu 22.04.
 
+**Section zoom:** click a section's name (OSCILLATORS or FILTER) and that section fills the window, sharp and fully playable. The X, ESC, a click beside it or on its name again brings the whole panel back.
+
 ## Building
 
 ```
