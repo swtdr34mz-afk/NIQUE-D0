@@ -2,6 +2,7 @@
  * Copyright (C) 2026 swtdr34mz (NIQUE D0) */
 #include "PluginEditor.h"
 #include "PanelDialog.h"
+#include "PatchFolderIO.h"
 #include "WindowSize.h"
 
 using namespace nq;
@@ -566,9 +567,12 @@ void NiqueEditor::saveProgram()
     w->addTextEditor("name", proc.getProgramName(proc.getCurrentProgram()));
     w->addButton("STORE", 1, KeyPress(KeyPress::returnKey));
     w->addButton("CANCEL", 0, KeyPress(KeyPress::escapeKey));
+    pfio::addButtons(*w);   /* Folder, Import... */
     SafePointer<NiqueEditor> self(this);
     pdlg::showInside(*this, w);
     w->enterModalState(true, ModalCallbackFunction::create([self, w](int r) {
+                           if (self && pfio::handle(r, *self, NiqueProcessor::presetFolder(), ".nq0", "preset", [self] { if (self) { self->proc.rescanUser(); self->header->repaint(); } }))
+                               return;
                            if (self && r == 1)
                                pdlg::checked(self->proc.writePreset(w->getTextEditorContents("name")), *self);
                            if (self)
