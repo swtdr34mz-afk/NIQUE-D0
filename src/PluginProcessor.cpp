@@ -95,7 +95,7 @@ std::vector<float> NiqueProcessor::programValues(int index)
     std::vector<float> v((size_t)NPARAMS);
     if (index >= 0 && index < numPresets())
         presetValues(index, v.data());
-    else if (index >= numPresets() && index < getNumPrograms())
+    else if (index >= numPresets() && index < programCount())
         v = userPresets[(size_t)(index - numPresets())].v;
     else
         v.clear();
@@ -115,7 +115,7 @@ const juce::String NiqueProcessor::getProgramName(int index)
 {
     if (index >= 0 && index < numPresets())
         return presetName(index);
-    if (index >= numPresets() && index < getNumPrograms())
+    if (index >= numPresets() && index < programCount())
         return userPresets[(size_t)(index - numPresets())].name;
     return {};
 }
@@ -315,7 +315,7 @@ void NiqueProcessor::setStateInformation(const void *data, int sizeInBytes)
     if (auto xml = getXmlFromBinary(data, sizeInBytes))
         if (xml->hasTagName(apvts.state.getType())) {
             auto state = juce::ValueTree::fromXml(*xml);
-            program = juce::jlimit(0, juce::jmax(0, getNumPrograms() - 1), (int)state.getProperty("program", 0));
+            program = juce::jlimit(0, juce::jmax(0, programCount() - 1), (int)state.getProperty("program", 0));
             {
                 float u = (int)state.getProperty("uiVersion", 1) >= 2 ? (float)state.getProperty("uiScale", -1.0f) : -1.0f;
                 uiScale = u < 0.0f ? -1.0f : juce::jlimit(0.4f, 1.5f, u);

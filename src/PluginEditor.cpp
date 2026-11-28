@@ -238,11 +238,11 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
 
     /* ------------------------------------------------------------------- the header's keys --- */
     add(new ActionKey("<", [this](const ModifierKeys &) {
-            int n = proc.getNumPrograms();
+            int n = proc.programCount();
             proc.setCurrentProgram((proc.getCurrentProgram() + n - 1) % n);
         }), {662, 16, 34, 32});
     add(new ActionKey(">", [this](const ModifierKeys &) {
-            proc.setCurrentProgram((proc.getCurrentProgram() + 1) % proc.getNumPrograms());
+            proc.setCurrentProgram((proc.getCurrentProgram() + 1) % proc.programCount());
         }), {698, 16, 34, 32});
     auto *store = add(new ActionKey("STORE", [this](const ModifierKeys &) { saveProgram(); }), {742, 2, 50, 50});
     store->legendAbove = true;
@@ -539,7 +539,7 @@ void NiqueEditor::programMenu()
     flush();
     if (!proc.userPresets.empty()) {
         PopupMenu yours;
-        for (int i = numPresets(); i < proc.getNumPrograms(); i++)
+        for (int i = numPresets(); i < proc.programCount(); i++)
             yours.addItem(i + 1, String(i + 1).paddedLeft('0', 3) + "  " + proc.getProgramName(i), true, i == proc.getCurrentProgram());
         m.addSubMenu("YOURS", yours);
     }
