@@ -4,6 +4,11 @@ The newest first. To release a new version: raise the number in VERSION and put 
 "## <the new number>". After the merge into main the release is made by itself (auto-release.yml), the
 downloads are built into it, and the website and the Discord post follow.
 
+## 1.2.2
+<!-- no-announce -->
+New: a Mac installer (.pkg). Double-click it and the VST3, the AU and the standalone app go into the right folders - no copying and no Terminal (xattr) step any more. The first time, macOS asks once: System Settings -> Privacy & Security -> Open Anyway. Under Customize you can leave parts out.
+Based on the installer Adrian Dantas (github.com/adriandantas) built for HYDRATE - thank you!
+
 ## 1.2.1
 The top row tidied up: every name (PLAY, PROGRAM, STORE, LIKE, LIKES, INIT, MUTATE, RANDOM, PANIC, OVERSAMPLING, 4:3) now sits on one line, and every key and display below it on one line with the same middle - before, some names hugged the top edge and some sat under their key. The 4:3 layout's second row follows the same grid. Thanks for the feedback!
 
