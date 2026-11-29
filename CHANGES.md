@@ -4,6 +4,9 @@ The newest first. To release a new version: raise the number in VERSION and put 
 "## <the new number>". After the merge into main the release is made by itself (auto-release.yml), the
 downloads are built into it, and the website and the Discord post follow.
 
+## 1.2.1
+The top row tidied up: every name (PLAY, PROGRAM, STORE, LIKE, LIKES, INIT, MUTATE, RANDOM, PANIC, OVERSAMPLING, 4:3) now sits on one line, and every key and display below it on one line with the same middle - before, some names hugged the top edge and some sat under their key. The 4:3 layout's second row follows the same grid. Thanks for the feedback!
+
 ## 1.2.0
 New: section zoom. Click a section's name (OSCILLATORS or FILTER; a small magnifier shows under the mouse) and that section fills the window, sharp and fully playable - handy on small screens and laptops. The X, ESC, a click beside it or on its name again brings back the whole panel. (The MPC version stays as it is.)
 
