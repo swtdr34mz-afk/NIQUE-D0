@@ -106,6 +106,7 @@ public:
     juce::RangedAudioParameter &param;
     int ghost = 3;
     bool knob = true;
+    bool legendAbove = false;            /* (no knob: the name over the display, not under it) */
     juce::String legend;
 
 private:

@@ -316,6 +316,8 @@ int Endless::current() const { return (int)std::lround(param.convertFrom0to1(par
 Rectangle<float> Endless::displayArea() const
 {
     auto r = getLocalBounds().toFloat();
+    if (!knob && legendAbove)
+        return r.withTrimmedTop(20.0f).withHeight(30.0f).reduced(3.0f, 0.0f);   /* (room left for its bezel) */
     if (!knob)
         return r.withTrimmedBottom(legend.isNotEmpty() ? 16.0f : 0.0f).reduced(3.0f);
     return r.removeFromTop(38.0f).reduced(6.0f, 4.0f);
@@ -332,7 +334,7 @@ void Endless::paint(Graphics &g)
         float d = jmin(r.getWidth(), r.getHeight());
         drawEndless(g, Rectangle<float>(d, d).withCentre(r.getCentre()), angle);
     } else if (legend.isNotEmpty())
-        drawLabel(g, legend, r.removeFromBottom(15.0f), 10.5f);
+        drawLabel(g, legend, legendAbove ? r.removeFromTop(18.0f) : r.removeFromBottom(15.0f), 10.5f);
 }
 
 void Endless::step(int d)
@@ -428,7 +430,7 @@ ActionKey::ActionKey(const String &lg, std::function<void(const ModifierKeys &)>
 void ActionKey::paint(Graphics &g)
 {
     auto r = getLocalBounds().toFloat();
-    if (led)
+    if (led && !legendAbove)             /* (the name above: the LED goes beside it) */
         drawLed(g, r.removeFromTop(12.0f).getCentre(), 3.6f, led());
     if (legend == "<" || legend == ">") {  /* an arrow on the key */
         auto k = Rectangle<float>(jmin(r.getWidth() - 2.0f, 44.0f), jmin(r.getHeight() - 4.0f, 22.0f)).withCentre(r.getCentre());
@@ -444,10 +446,19 @@ void ActionKey::paint(Graphics &g)
     Rectangle<float> lab;
     if (legend.isNotEmpty())
         lab = legendAbove ? r.removeFromTop(18.0f) : r.removeFromBottom(18.0f);
-    auto k = Rectangle<float>(jmin(r.getWidth() - 2.0f, 44.0f), jmin(r.getHeight() - 4.0f, 20.0f)).withCentre(r.getCentre());
+    /* (a name above: the key as tall as the header's displays, its middle on theirs) */
+    auto k = Rectangle<float>(jmin(r.getWidth() - 2.0f, 44.0f), jmin(r.getHeight() - 4.0f, legendAbove ? 24.0f : 20.0f))
+                 .withCentre(r.getCentre());
     drawKey(g, k, down, true);
-    if (legend.isNotEmpty())
-        drawLabel(g, legend, lab.expanded(10.0f, 0.0f), 10.5f);
+    if (legend.isNotEmpty()) {
+        if (led && legendAbove) {        /* the name and its LED, side by side and centred together */
+            float tw = GlyphArrangement::getStringWidth(font(Face::label, 10.5f * TEXT), legend);
+            float x0 = lab.getCentreX() - (tw + 12.0f) * 0.5f;
+            drawLabel(g, legend, {x0, lab.getY(), tw + 2.0f, lab.getHeight()}, 10.5f, Justification::centredLeft);
+            drawLed(g, {x0 + tw + 9.0f, lab.getCentreY()}, 3.4f, led());
+        } else
+            drawLabel(g, legend, lab.expanded(10.0f, 0.0f), 10.5f);
+    }
 }
 
 void ActionKey::mouseDown(const MouseEvent &e)

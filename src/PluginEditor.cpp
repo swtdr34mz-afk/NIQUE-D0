@@ -114,21 +114,24 @@ void NiqueEditor::Page::paint(Graphics &g)
 struct NiqueEditor::Header : Component {
     NiqueEditor &ed;
     explicit Header(NiqueEditor &e) : ed(e) {}
-    Rectangle<float> logo() const { return {26.0f, 12.0f, 220.0f, 38.0f}; }
-    Rectangle<float> num() const { return {330.0f, 16.0f, 64.0f, 32.0f}; }
-    Rectangle<float> name() const { return {404.0f, 16.0f, 250.0f, 32.0f}; }
-    Rectangle<float> likeNum() const { return {872.0f, 16.0f, 70.0f, 32.0f}; }
+    /* the header's grid: a row of names (y 8-26), under it a row of keys and displays (y 28-58, their middles at
+     * 43); in 4:3 a second such row 56 lower */
+    Rectangle<float> logo() const { return {26.0f, 14.0f, 220.0f, 38.0f}; }
+    Rectangle<float> num() const { return {330.0f, 28.0f, 64.0f, 30.0f}; }
+    Rectangle<float> name() const { return {404.0f, 28.0f, 250.0f, 30.0f}; }
+    Rectangle<float> likeNum() const { return {872.0f, 28.0f, 70.0f, 30.0f}; }
     Rectangle<float> read() const   /* (4:3: the second row) */
     {
-        return ed.page.compact ? Rectangle<float>{420.0f, 72.0f, 796.0f, 32.0f} : Rectangle<float>{1484.0f, 16.0f, 340.0f, 32.0f};
+        return ed.page.compact ? Rectangle<float>{420.0f, 84.0f, 796.0f, 30.0f} : Rectangle<float>{1484.0f, 28.0f, 340.0f, 30.0f};
     }
+    Rectangle<float> nameRow(float x, float w) const { return {x, 8.0f, w, 18.0f}; }
     bool edited = false;
     void paint(Graphics &g) override
     {
         drawLogo(g, logo());
-        drawLed(g, {290.0f, 26.0f}, 3.4f, ed.proc.voices.load() > 0 ? 1.0f : 0.0f);
-        drawLabel(g, "PLAY", {266.0f, 34.0f, 48.0f, 16.0f}, 9.5f);
-        drawLabel(g, "PROGRAM", {330.0f, 0.0f, 120.0f, 16.0f}, 9.5f, Justification::centredLeft);
+        drawLabel(g, "PLAY", nameRow(262.0f, 56.0f), 10.5f);
+        drawLed(g, {290.0f, 43.0f}, 4.0f, ed.proc.voices.load() > 0 ? 1.0f : 0.0f);
+        drawLabel(g, "PROGRAM", nameRow(330.0f, 120.0f), 10.5f, Justification::centredLeft);
         int p = ed.proc.getCurrentProgram();
         drawDisplay(g, num(), String(p + 1).paddedLeft('0', 3) + (edited ? "." : ""), 3);
         drawLcd(g, name());
@@ -139,7 +142,7 @@ struct NiqueEditor::Header : Component {
         g.setFont(font(Face::mono, 12.5f));
         String grp = p < numPresets() ? String(presetGroup(p)) : String("YOURS");
         g.drawText(grp, name().reduced(8.0f, 0.0f), Justification::centredRight, true);
-        drawLabel(g, "LIKES", {872.0f, 0.0f, 70.0f, 16.0f}, 9.5f, Justification::centredLeft);
+        drawLabel(g, "LIKES", nameRow(872.0f, 70.0f), 10.5f, Justification::centredLeft);
         int n = ed.proc.numLikes();
         drawDisplay(g, likeNum(), n == 0 ? String("--") : String(ed.proc.likePos + 1) + "-" + String(n), 5);
         drawLcd(g, read());
@@ -245,20 +248,20 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     add(new ActionKey("<", [this](const ModifierKeys &) {
             int n = proc.programCount();
             proc.setCurrentProgram((proc.getCurrentProgram() + n - 1) % n);
-        }), {662, 16, 34, 32});
+        }), {662, 26, 34, 34});
     add(new ActionKey(">", [this](const ModifierKeys &) {
             proc.setCurrentProgram((proc.getCurrentProgram() + 1) % proc.programCount());
-        }), {698, 16, 34, 32});
-    auto *store = add(new ActionKey("STORE", [this](const ModifierKeys &) { saveProgram(); }), {742, 2, 50, 50});
+        }), {698, 26, 34, 34});
+    auto *store = add(new ActionKey("STORE", [this](const ModifierKeys &) { saveProgram(); }), {742, 8, 54, 50});
     store->legendAbove = true;
-    auto *likeK = add(new ActionKey("LIKE", [this](const ModifierKeys &) { proc.like(); }), {804, 2, 56, 50});
+    auto *likeK = add(new ActionKey("LIKE", [this](const ModifierKeys &) { proc.like(); }), {806, 8, 56, 50});
     likeK->legendAbove = true;
-    auto *lp = add(new ActionKey("<", [this](const ModifierKeys &) { proc.recallLike(proc.likePos - 1); }), {948, 16, 30, 32});
-    auto *ln = add(new ActionKey(">", [this](const ModifierKeys &) { proc.recallLike(proc.likePos + 1); }), {980, 16, 30, 32});
+    auto *lp = add(new ActionKey("<", [this](const ModifierKeys &) { proc.recallLike(proc.likePos - 1); }), {948, 26, 30, 34});
+    auto *ln = add(new ActionKey(">", [this](const ModifierKeys &) { proc.recallLike(proc.likePos + 1); }), {980, 26, 30, 34});
     (void)lp;
     (void)ln;
     auto tool = [&](const String &legend, std::function<void(const ModifierKeys &)> f, int x, int w) {
-        auto *k = add(new ActionKey(legend, std::move(f)), {x, 2, w, 50}, {x - 1000, 58, w, 50});
+        auto *k = add(new ActionKey(legend, std::move(f)), {x, 8, w, 50}, {x - 1000, 64, w, 50});
         k->legendAbove = true;
     };
     tool("INIT", [this](const ModifierKeys &) { proc.initSound(); }, 1024, 56);
@@ -268,16 +271,17 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     {                                    /* the voices' oversampling: 2, 4 or 8 times (click: the list) */
         auto *q = add(new Endless(a, "quality", ui, [](int c) { return String(2 << c); },
                                   [](int c) { return String(2 << c) + "x oversampling" + (c == 0 ? " (light on the CPU)" : c == 1 ? " (the default)" : " (for the final mix)"); }),
-                      {1318, 6, 92, 52}, {318, 62, 92, 52});
+                      {1318, 8, 92, 54}, {318, 64, 92, 54});
         q->knob = false;
+        q->legendAbove = true;
         q->ghost = 1;
         q->legend = "OVERSAMPLING";
     }
     {                                    /* the layout: NORMAL (wide) or 4:3 (for small screens) */
         auto *lay = add(new ActionKey("4:3", [this](const ModifierKeys &) { place(!page.compact); },
                                       [this] { return page.compact ? 1.0f : 0.0f; }),
-                        {1416, 2, 60, 54}, {1160, 2, 60, 54});
-        (void)lay;
+                        {1416, 8, 60, 50}, {1160, 8, 60, 50});
+        lay->legendAbove = true;
     }
     cdy = 48;                            /* (4:3: below the taller header) */
 
