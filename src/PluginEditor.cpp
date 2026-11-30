@@ -468,6 +468,8 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     }
 
 
+    /* PHONE: the phone remote's QR code, in the red strip beside the model line (the page owns it, like the rest) */
+    add(proc.remote.makeButton(juce::Colour(0xff1e1f21), juce::Colour(0xffc4c7cb)).release(), {400, 568, 92, 22}, {400, 970, 92, 22});
     for (auto *c : page.getChildren())
         if (dynamic_cast<Lamp *>(c) || dynamic_cast<Wheel *>(c))
             live.push_back(c);

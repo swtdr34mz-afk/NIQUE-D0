@@ -8,6 +8,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <atomic>
 #include "nique.h"
+#include "SwtdRemote.h"
 
 class NiqueProcessor : public juce::AudioProcessor
 {
@@ -103,6 +104,13 @@ private:
     std::vector<std::vector<float>> likes;
     uint32_t seed = 1;
     void handleMidi(const juce::MidiMessage &m);
+
+public:
+    /* the phone remote (swtd-remote/): the main controls from a phone on the Wi-Fi */
+    swtd::remote::Remote remote{"NIQUE D0", juce::Colour(0xffe8382f), this};
+
+private:
+    void setupRemote();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(NiqueProcessor)
 };

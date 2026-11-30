@@ -40,7 +40,40 @@ NiqueProcessor::NiqueProcessor()
         raw.push_back(apvts.getRawParameterValue(paramId(i)));
     loadUserPresets();
     setCurrentProgram(2);                /* (a program that sounds when the plugin opens) */
+    setupRemote();
 }
+
+/* the phone remote: the filter, both envelopes, the oscillator and LFO, the effects, arp / hold / glide and the
+ * presets (< >) */
+void NiqueProcessor::setupRemote()
+{
+    using K = swtd::remote::Kind;
+    for (auto [id, label] : {std::pair{"flt_freq", "Frequency"}, {"flt_res", "Resonance"}, {"flt_menv", "Mod Env"}, {"flt_drive", "Drive"},
+                             {"flt_kb", "Kbd Track"}, {"flt_lfo", "LFO"}})
+        remote.addParam(id, label, "FILTER");
+    for (auto [id, label] : {std::pair{"menv_a", "Mod Attack"}, {"menv_d", "Mod Decay"}, {"menv_r", "Mod Release"},
+                             {"aenv_a", "Amp Attack"}, {"aenv_d", "Amp Decay"}, {"aenv_r", "Amp Release"}})
+        remote.addParam(id, label, "ENVELOPES");
+    for (auto [id, label] : {std::pair{"osc_ctrl", "Osc Control"}, {"osc_menv", "Osc Mod Env"}, {"osc_lfo", "Osc LFO"}, {"lfo_rate", "LFO Rate"},
+                             {"vib_amt", "Vibrato"}, {"glide", "Glide"}})
+        remote.addParam(id, label, "OSC / LFO");
+    for (auto [id, label] : {std::pair{"fx_amt", "FX Amount"}, {"dly_mix", "Delay"}, {"dly_fb", "Feedback"}, {"rev_mix", "Reverb"},
+                             {"out_level", "Level"}})
+        remote.addParam(id, label, "FX");
+    remote.addParam("fx_on", "FX On", "FX", K::toggle);
+    remote.addParam("arp_run", "Arp", "PERFORM", K::toggle);
+    remote.addParam("hold", "Hold", "PERFORM", K::toggle);
+    remote.addParam("arp_rate", "Arp Rate", "PERFORM");
+    remote.addParam("arp_range", "Arp Range", "PERFORM");
+    remote.setPresetHooks([this](int d) {
+                              const int n = programCount();
+                              if (n > 0)
+                                  setCurrentProgram((juce::jlimit(0, n - 1, program) + d + n) % n);
+                          },
+                          [this] { return getProgramName(program); });
+    remote.start();
+}
+
 
 /* ------------------------------------------------------------------------------------------ programs --- */
 juce::File NiqueProcessor::presetFolder()
