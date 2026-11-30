@@ -70,6 +70,12 @@ Unzip `NIQUED0-<version>-Windows.zip` and copy `NIQUE D0.vst3` to `C:\Program Fi
 
 **Section zoom:** click a section's name (OSCILLATORS or FILTER) and that section fills the window, sharp and fully playable. The X, ESC, a click beside it or on its name again brings the whole panel back.
 
+## Phone remote
+
+**PHONE** (in the red strip at the bottom, both layouts): switch it on and scan the QR code with your phone (same Wi-Fi). The phone gets the filter, both envelopes, the oscillator controls and the LFO, vibrato and glide, the effects (FX, delay, reverb, level), ARP / HOLD, arp rate and range and the presets (< >).
+Nothing to install; *New link* makes old codes stop working. Windows may ask once about network access: allow it for
+private networks.
+
 ## Building
 
 ```

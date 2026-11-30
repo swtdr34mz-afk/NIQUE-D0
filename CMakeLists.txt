@@ -66,7 +66,7 @@ juce_add_binary_data(NqData SOURCES
     res/swtdr34mz-tag.png)
 
 target_sources(NiqueD0 PRIVATE
-    src/PluginProcessor.cpp
+    swtd-remote/SwtdRemote.cpp src/PluginProcessor.cpp
     src/PluginEditor.cpp
     src/ui/Look.cpp
     src/ui/Controls.cpp
@@ -77,7 +77,7 @@ target_sources(NiqueD0 PRIVATE
     dsp/sound.cpp
     dsp/waves.cpp)
 
-target_include_directories(NiqueD0 PRIVATE dsp src src/ui)
+target_include_directories(NiqueD0 PRIVATE dsp src swtd-remote src/ui)
 
 target_compile_definitions(NiqueD0 PUBLIC
     JUCE_WEB_BROWSER=0
