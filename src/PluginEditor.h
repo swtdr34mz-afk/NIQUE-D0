@@ -4,6 +4,7 @@
  * LIKE, the sound's tools and the readout of the control in hand; on the left the morphs, the octave, HOLD, the
  * pitch stick and the mod wheel. */
 #pragma once
+#include "TipsText.h"
 #include "PluginProcessor.h"
 #include "SectionZoom.h"
 #include "ui/Controls.h"
@@ -90,4 +91,8 @@ private:
     void text(juce::Rectangle<int> r, const juce::String &t, float size = 11.0f,
               juce::Justification j = juce::Justification::centred, juce::Rectangle<int> rc = {});
     void arrow(juce::Line<float> l, juce::Line<float> lc = {});
+private:
+/* tooltips (the control under the mouse: its name and the manual's line) and the ? button (SwtdHelp.h) */
+    swtd::Tips tips { this, "nique-d0", kTips };
+    swtd::HelpButton help { "nique-d0" };
 };

@@ -91,3 +91,5 @@ in a release).
 
 Code: MPL-2.0. Fonts: Fira Sans, Anonymous Pro (SIL OFL). NIQUE D0 is an independent project, not affiliated with
 Clavia; Nord and Nord Lead are their trademarks.
+
+- **Tooltips:** hold the mouse over a control: its name and one line on what it does. The **?** opens the manual and switches the tooltips off and on (for all swtdr34mz plugins).
