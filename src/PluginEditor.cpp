@@ -481,6 +481,14 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     place(proc.uiLayout.load() == 1);
     timerCallback();
     startTimerHz(30);
+    addAndMakeVisible(help);
+    help.place(0.3f, 0.963f, 0.016f);
+    tips.setFinder([this](juce::Component &c, juce::Point<int> pt) -> swtd::Found {
+        juce::ignoreUnused(c, pt);
+        swtd::Found f;
+        if (auto *k = dynamic_cast<nq::Knob *>(&c)) f = k->tip(); else if (auto *k = dynamic_cast<nq::Key *>(&c)) f = k->tip(); else if (auto *k = dynamic_cast<nq::Selector *>(&c)) f = k->tip(); else if (auto *k = dynamic_cast<nq::Endless *>(&c)) f = k->tip(); else if (auto *k = dynamic_cast<nq::ActionKey *>(&c)) f = k->tip();
+        return f;
+    });
 }
 
 NiqueEditor::~NiqueEditor()
@@ -493,6 +501,7 @@ NiqueEditor::~NiqueEditor()
 
 void NiqueEditor::resized()
 {
+    help.place(0.3f, 0.963f, 0.016f);
     float s = (float)getWidth() / (float)(page.compact ? WC : W);
     zoom.resized();                          /* (the page's scale, or the zoomed section's) */
     if (!sized)

@@ -7,6 +7,7 @@
  * job, a wheel (the mod wheel, the pitch stick), a lamp. Touching one shows its name and value in the readout. */
 #pragma once
 #include "Look.h"
+#include "../SwtdHelp.h"
 
 namespace nq
 {
@@ -44,6 +45,9 @@ private:
     float morphTarget(int which) const;  /* where a morph takes it (normalised), -1 none */
     void setFromDrag(float v);
     juce::Rectangle<float> knobArea() const;
+public:
+    /* the tooltip's parameter (SwtdHelp.h): as the host's right-click menu has it */
+    swtd::Found tip() { swtd::Found f; f.param = &param; f.label = legend; return f; }
 };
 
 /* a key that switches a parameter, its LED above it */
@@ -63,6 +67,9 @@ private:
     UiState &ui;
     bool down = false;
     juce::ParameterAttachment att;
+public:
+    /* the tooltip's parameter (SwtdHelp.h): as the host's right-click menu has it */
+    swtd::Found tip() { swtd::Found f; f.param = &param; f.label = legend; return f; }
 };
 
 /* a choice: a column of LEDs with names, a key stepping through them (subset: only these choices) */
@@ -89,6 +96,9 @@ private:
     juce::Rectangle<float> keyArea() const;
     juce::Rectangle<float> rowArea(int k) const;
     void choose(int choice);
+public:
+    /* the tooltip's parameter (SwtdHelp.h): as the host's right-click menu has it */
+    swtd::Found tip() { swtd::Found f; f.param = &param; f.label = legend; return f; }
 };
 
 /* an endless knob over a display: a choice stepped by turning, the full list by a click on the display */
@@ -120,6 +130,9 @@ private:
     void step(int d);
     void menu();
     juce::Rectangle<float> displayArea() const;
+public:
+    /* the tooltip's parameter (SwtdHelp.h): as the host's right-click menu has it */
+    swtd::Found tip() { swtd::Found f; f.param = &param; f.label = legend; return f; }
 };
 
 /* a momentary key with a job (and an LED, if it has a level) */
@@ -138,6 +151,9 @@ private:
     std::function<void(const juce::ModifierKeys &)> action;
     std::function<float()> led;
     bool down = false;
+public:
+    /* the tooltip's parameter (SwtdHelp.h): as the host's right-click menu has it */
+    swtd::Found tip() { swtd::Found f; f.param = nullptr; f.label = legend; return f; }
 };
 
 /* the mod wheel (stays where it is put) or the pitch stick (springs back): get / set 0..1 */
