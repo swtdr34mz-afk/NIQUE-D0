@@ -43,8 +43,8 @@ void drawSection(juce::Graphics &, juce::Rectangle<float> r, const juce::String 
 void drawSub(juce::Graphics &, juce::Rectangle<float> r, const juce::String &title);   /* a part of a section */
 /* a knob: pos 0..1; morph: where the morph takes it (-1: none shown); scale: the printed 0-10 */
 void drawKnob(juce::Graphics &, juce::Rectangle<float> r, float pos, bool accentCap, bool scale, float morphTo,
-              bool bipolar);
-void drawEndless(juce::Graphics &, juce::Rectangle<float> r, float angle);
+              bool bipolar, int variant = -1);   /* variant: which of the knobs' small differences (-1: by place) */
+void drawEndless(juce::Graphics &, juce::Rectangle<float> r, float angle, int variant = -1);
 void drawKey(juce::Graphics &, juce::Rectangle<float> r, bool down, bool grey = false);
 void drawLed(juce::Graphics &, juce::Point<float> c, float r, float level, juce::Colour on = col::led);
 void drawDisplay(juce::Graphics &, juce::Rectangle<float> r, const juce::String &text, int cells);   /* 7 segments */

@@ -4,6 +4,9 @@ The newest first. To release a new version: raise the number in VERSION and put 
 "## <the new number>". After the merge into main the release is made by itself (auto-release.yml), the
 downloads are built into it, and the website and the Discord post follow.
 
+## 1.5.1
+More real knobs: each one is now rendered pixel by pixel under a lamp - a turned aluminium top with its tool marks and the bright streak such a face throws, a knurled crown that glints on the lit side, a polished edge, an engraved line and a soft shadow. No two knobs quite alike. Sharp on any screen.
+
 ## 1.5.0
 New look: POLAR - NIQUE D0's own design. Brushed blue-grey aluminium, ice-white print, turquoise LEDs and displays, machined aluminium knobs with a knurled rim (a turquoise collar on FREQ), machined keys, and a pitch wheel beside the mod wheel. A little dust and a lamp's reflection on the panel, as on a real instrument. The morph arc is now amber. Same sound, same controls, same places - your presets and both layouts (NORMAL and 4:3) stay as they are.
 
