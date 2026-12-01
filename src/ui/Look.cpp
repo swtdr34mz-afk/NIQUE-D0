@@ -457,7 +457,11 @@ void drawLabel(Graphics &g, const String &s, Rectangle<float> r, float size, Jus
 {
     g.setColour(c);
     g.setFont(font(Face::label, size * TEXT));
-    g.drawFittedText(s, r.toNearestInt(), j, 2, 0.75f);
+    /* (the box as tall as the print, around its middle, and no wider than the control it is drawn in: a long name is
+       squeezed a little rather than cut at the control's edge) */
+    const auto clip = g.getClipBounds().toFloat();
+    r = r.withLeft(juce::jmax(r.getX(), clip.getX())).withRight(juce::jmin(r.getRight(), clip.getRight()));
+    g.drawFittedText(s, r.withSizeKeepingCentre(r.getWidth(), juce::jmax(r.getHeight(), size * TEXT + 2.0f)).toNearestInt(), j, 2, 0.75f);
 }
 
 void drawLogo(Graphics &g, Rectangle<float> r)
