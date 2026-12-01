@@ -63,7 +63,7 @@ void Knob::paint(Graphics &g)
 {
     auto k = knobArea();
     float to = ui.morph ? morphTarget(ui.morph) : -1.0f;
-    drawKnob(g, k, param.getValue(), accentCap, scale, to, bipolar);
+    drawKnob(g, k, param.getValue(), accentCap, scale, to, bipolar, (int)((uint32)param.paramID.hashCode() % 6u));
     if (mw || mv) {                      /* the morph LED: lit if a morph takes this knob anywhere */
         bool any = ui.morph ? morphTarget(ui.morph) >= 0.0f : (morphTarget(1) >= 0.0f || morphTarget(2) >= 0.0f);
         bool can = ui.morph == 0 || (ui.morph == 1 ? mw != nullptr : mv != nullptr);
@@ -332,7 +332,7 @@ void Endless::paint(Graphics &g)
         if (legend.isNotEmpty())
             drawLabel(g, legend, r.removeFromBottom(15.0f), 11.0f);
         float d = jmin(r.getWidth(), r.getHeight());
-        drawEndless(g, Rectangle<float>(d, d).withCentre(r.getCentre()), angle);
+        drawEndless(g, Rectangle<float>(d, d).withCentre(r.getCentre()), angle, (int)((uint32)getName().hashCode() % 6u) ^ 3);
     } else if (legend.isNotEmpty())
         drawLabel(g, legend, legendAbove ? r.removeFromTop(18.0f) : r.removeFromBottom(15.0f), 10.5f);
 }
