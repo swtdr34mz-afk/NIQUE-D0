@@ -24,7 +24,7 @@ const Preset PRESETS[] = {
      "osc_wave=SAW osc_config=SYNC osc_ctrl=0.32 osc_menv=0.42 menv_d=0.5 flt_type=LP24 flt_freq=0.76 flt_res=0.18 "
      "flt_menv=0.12 voice_mode=LEGATO glide=0.22 dly_on=on dly_sync=on dly_div=1/8D dly_mix=0.22 dly_fb=2 "
      "mw_osc_ctrl=0.85 aenv_r=0.28"},
-    {"LEAD", "A1 SOLO",
+    {"LEAD", "SPITZE SOLO",
      "osc_wave=PULSE osc_config=SHAPE osc_ctrl=0.3 osc_lfo=0.45 lfo_wave=TRIANGLE lfo_rate=0.38 flt_type=LP_M "
      "flt_freq=0.6 flt_res=0.32 flt_menv=0.28 menv_d=0.46 voice_mode=LEGATO glide=0.18 vibrato=WHEEL "
      "dly_on=on dly_sync=on dly_div=1/8D dly_mix=0.2 mw_flt_freq=0.75 mv_flt_freq=0.65"},
@@ -143,7 +143,7 @@ const Preset PRESETS[] = {
     {"KEYS", "FM PIANO",
      "osc_wave=SINE osc_config=FM_1 osc_ctrl=0.36 osc_menv=0.35 menv_d=0.45 menv_vel=on aenv_d=0.7 aenv_r=0.35 "
      "aenv_vel=on rev_on=on rev_type=STAGE_2 rev_mix=0.2"},
-    {"KEYS", "DX KEYS",
+    {"KEYS", "FM KEYS",
      "osc_wave=SINE osc_config=FM_3.5 osc_ctrl=0.25 osc_menv=0.35 menv_d=0.4 menv_vel=on aenv_d=0.66 "
      "aenv_r=0.35 aenv_vel=on fx_on=on fx_type=CHORUS fx_amt=0.4 rev_on=on rev_type=HALL_1 rev_mix=0.2"},
     /* ------------------------------------------------------------------------------------------------ organ */
