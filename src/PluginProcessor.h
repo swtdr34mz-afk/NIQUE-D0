@@ -107,7 +107,7 @@ private:
 
 public:
     /* the phone remote (swtd-remote/): the main controls from a phone on the Wi-Fi */
-    swtd::remote::Remote remote{"NIQUE D0", juce::Colour(0xffe8382f), this};
+    swtd::remote::Remote remote{"NIQUE D0", juce::Colour(0xff2fd8cc), this};
 
 private:
     void setupRemote();

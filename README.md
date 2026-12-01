@@ -32,7 +32,7 @@ One synth part with 24 voices (in a DAW: one instance per part, instead of the A
 - **FX:** flanger, phaser, ring mod, chorus, ensemble, drive (RATE/AMT). **DELAY:** TEMPO (or MST CLK, dotted,
   triplets, swing), 4 feedback steps, PING PONG, ANALOG (the echoes bend when the time changes), DRY/WET.
   **REVERB:** room, stage 1 and 2, hall 1 and 2. **OUTPUT:** level, pan.
-- **MORPH:** pick WHEEL or VELOCITY, then turn knobs: the green arc shows where the mod wheel (or a hard key)
+- **MORPH:** pick WHEEL or VELOCITY, then turn knobs: the amber arc shows where the mod wheel (or a hard key)
   takes each one. 25 parameters can morph. CLEAR clears the morph picked.
 - **MUTATE / RANDOM:** a near relative of the sound / anything at all. With a morph picked they make a morph.
   **LIKE** keeps the sound as it is now (up to 50, kept with the project); the arrows go back to them.
@@ -72,7 +72,7 @@ Unzip `NIQUED0-<version>-Windows.zip` and copy `NIQUE D0.vst3` to `C:\Program Fi
 
 ## Phone remote
 
-**PHONE** (in the red strip at the bottom, both layouts): switch it on and scan the QR code with your phone (same Wi-Fi). The phone gets the filter, both envelopes, the oscillator controls and the LFO, vibrato and glide, the effects (FX, delay, reverb, level), ARP / HOLD, arp rate and range and the presets (< >).
+**PHONE** (in the strip at the bottom, both layouts): switch it on and scan the QR code with your phone (same Wi-Fi). The phone gets the filter, both envelopes, the oscillator controls and the LFO, vibrato and glide, the effects (FX, delay, reverb, level), ARP / HOLD, arp rate and range and the presets (< >).
 Nothing to install; *New link* makes old codes stop working. Windows may ask once about network access: allow it for
 private networks.
 **EDIT** on the phone makes it your own page: hide controls, add any other control of the plugin, move and rename them, pick knob / fader / list and make your own tabs (saved on this computer; **DEFAULT** brings the original back).

@@ -63,12 +63,12 @@ void Knob::paint(Graphics &g)
 {
     auto k = knobArea();
     float to = ui.morph ? morphTarget(ui.morph) : -1.0f;
-    drawKnob(g, k, param.getValue(), redCap, scale, to, bipolar);
+    drawKnob(g, k, param.getValue(), accentCap, scale, to, bipolar);
     if (mw || mv) {                      /* the morph LED: lit if a morph takes this knob anywhere */
         bool any = ui.morph ? morphTarget(ui.morph) >= 0.0f : (morphTarget(1) >= 0.0f || morphTarget(2) >= 0.0f);
         bool can = ui.morph == 0 || (ui.morph == 1 ? mw != nullptr : mv != nullptr);
         auto c = Point<float>(k.getX() + 2.0f, k.getBottom() - 1.0f);
-        drawLed(g, c, 3.0f, any ? 1.0f : (ui.morph && can ? 0.25f : 0.0f), col::green);
+        drawLed(g, c, 3.0f, any ? 1.0f : (ui.morph && can ? 0.25f : 0.0f), col::morph);
     }
     if (legend.isNotEmpty())
         drawLabel(g, legend, getLocalBounds().toFloat().removeFromBottom(19.0f), 11.0f);
