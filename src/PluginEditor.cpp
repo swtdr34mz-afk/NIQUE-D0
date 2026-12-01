@@ -97,6 +97,7 @@ void NiqueEditor::Page::paint(Graphics &g)
                           e.getPointOnCircumference(7.0f, a - MathConstants<float>::pi * 0.85f));
             cg.fillPath(p);
         }
+        drawPatina(cg, getLocalBounds().toFloat());
         const float pw = (float)getWidth(), ph = (float)getHeight();
         drawTag(cg, {pw - 250.0f, ph - 34.0f, 230.0f, 26.0f});
         drawLabel(cg, U("VIRTUAL ANALOG LEAD SYNTHESIZER  ·  swtdr34mz"), {24.0f, ph - 32.0f, 420.0f, 22.0f}, 11.0f,
@@ -293,7 +294,7 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     add(new ActionKey("VELOCITY", [this](const ModifierKeys &) { ui.morph = ui.morph == 2 ? 0 : 2; page.repaint(); },
                       [this] { return ui.morph == 2 ? 1.0f : 0.0f; }), {106, 94, 70, 54});
     add(new ActionKey("CLEAR", [this](const ModifierKeys &) { proc.clearMorph(ui.morph); }), {64, 154, 72, 40});
-    text({20, 196, 160, 30}, "pick one, then turn knobs:\nthe green arc is where it goes", 9.5f);
+    text({20, 196, 160, 30}, "pick one, then turn knobs:\nthe amber arc is where it goes", 9.5f);
     section({22, 236, 156, 92}, "OCTAVE SHIFT", true);
     auto *oct = a.getParameter("octave");
     for (int k = 0; k < 5; k++)
@@ -415,7 +416,7 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     knob("flt_menv", "MODENV AMT", {1126, 240, 92, 108});
     arrow({1224.0f, 214.0f, 1246.0f, 214.0f});
     auto *freq = knob("flt_freq", "FREQ", {1228, 84, 180, 196});
-    freq->redCap = true;
+    freq->accentCap = true;
     knob("flt_res", "RESONANCE", {1228, 292, 92, 104});
     sel("flt_type", {"LP12", "LP24", "LP M", "LP TB", "BP", "HP"}, {1326, 280, 82, 146}, "TYPE")->rowH = 16;
     knob("flt_drive", "DRIVE", {1126, 416, 92, 104});
@@ -468,7 +469,7 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     }
 
 
-    /* PHONE: the phone remote's QR code, in the red strip beside the model line (the page owns it, like the rest) */
+    /* PHONE: the phone remote's QR code, in the strip beside the model line (the page owns it, like the rest) */
     add(proc.remote.makeButton(juce::Colour(0xff1e1f21), juce::Colour(0xffc4c7cb)).release(), {400, 568, 92, 22}, {400, 970, 92, 22});
     for (auto *c : page.getChildren())
         if (dynamic_cast<Lamp *>(c) || dynamic_cast<Wheel *>(c))

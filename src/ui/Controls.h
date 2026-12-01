@@ -33,7 +33,7 @@ public:
     juce::RangedAudioParameter &param;
     juce::RangedAudioParameter *mw = nullptr, *mv = nullptr;   /* its morphs (none: null) */
     juce::String legend;
-    bool redCap = false, scale = true, bipolar = false;
+    bool accentCap = false, scale = true, bipolar = false;
     float knobSize = 0.0f;               /* 0: as large as fits */
 
 private:
