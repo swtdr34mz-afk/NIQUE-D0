@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0
- * Copyright (C) 2026 swtdr34mz (NIQUE D0) */
+ * Copyright (C) 2026 swtdr34mz (SÜDPOL 1A) */
 #include "PluginProcessor.h"
 #include "PanelDialog.h"
 #include "PluginEditor.h"
@@ -78,7 +78,12 @@ void NiqueProcessor::setupRemote()
 /* ------------------------------------------------------------------------------------------ programs --- */
 juce::File NiqueProcessor::presetFolder()
 {
-    return pdlg::docsOrAppData().getChildFile("NIQUE D0").getChildFile("Presets");
+    /* (until 2.12.2026 the plugin was NIQUE D0: its folder, if there is one, moves over once, presets and all) */
+    auto base = pdlg::docsOrAppData();
+    auto now = base.getChildFile("SUEDPOL 1A"), before = base.getChildFile("NIQUE D0");
+    if (!now.exists() && before.isDirectory())
+        before.copyDirectoryTo(now);
+    return now.getChildFile("Presets");
 }
 
 void NiqueProcessor::loadUserPresets()

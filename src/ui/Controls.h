@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0
- * Copyright (C) 2026 swtdr34mz (NIQUE D0) */
+ * Copyright (C) 2026 swtdr34mz (SÜDPOL 1A) */
 /* The panel's controls, each tied to host parameters (a right-click on any of them: the host's menu for its
  * parameter, MIDI learn and automation, never a change of its value): a knob (and its morphs: with a morph chosen, turning the knob
  * sets where that morph takes it), a key with its LED (a switch), a selector (a key stepping through LEDs; a click

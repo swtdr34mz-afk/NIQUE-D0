@@ -1,4 +1,4 @@
-# NIQUE D0: the plugin (VST3, AU on the Mac) and the standalone app, with JUCE 8.
+# SUEDPOL 1A (SÜDPOL 1A, formerly NIQUE D0): the plugin (VST3, AU on the Mac) and the standalone app, with JUCE 8.
 #   cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release
 # JUCE comes from GitHub (or -DNQ_JUCE_DIR=/path/to/JUCE).
 cmake_minimum_required(VERSION 3.22)
@@ -41,7 +41,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
 endif()
 
 juce_add_plugin(NiqueD0
-    PRODUCT_NAME "NIQUE D0"
+    PRODUCT_NAME "SUEDPOL 1A"   # (until 2.12.2026 NIQUE D0; codes, bundle id and LV2 URI kept, so projects still load it)
     COMPANY_NAME "swtdr34mz"
     BUNDLE_ID "com.swtdr34mz.niqued0"
     LV2URI "https://github.com/swtdr34mz-afk/NIQUE-D0"

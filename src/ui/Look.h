@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MPL-2.0
- * Copyright (C) 2026 swtdr34mz (NIQUE D0) */
-/* NIQUE D0's look, after the instrument: a red enamel frame round an anthracite plate, grey sections with white
+ * Copyright (C) 2026 swtdr34mz (SÜDPOL 1A) */
+/* SÜDPOL 1A's look, after the instrument: a red enamel frame round an anthracite plate, grey sections with white
  * print and their names in tabs; tall black fluted knobs with a white line and a printed 0-10 (a red top on FREQ), a
  * green morph LED by each knob that can morph; grey and black rubber keys with red LEDs; red 7-segment displays; a
  * wooden pitch stick. Drawn as vectors, the background at the screen's own pixel density (sharp up to 8K). Fonts embedded (Fira Sans, Anonymous Pro: SIL OFL, fonts/). */
