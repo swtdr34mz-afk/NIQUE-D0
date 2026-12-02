@@ -1,4 +1,4 @@
-# Notes for working on SUDPOL-1A (SÜDPOL 1A, formerly NIQUE-D0)
+# Notes for working on SUEDPOL-1A (SÜDPOL 1A, formerly NIQUE-D0)
 
 ## Working rules (several chats work on these repos at the same time)
 
