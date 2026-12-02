@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0
- * Copyright (C) 2026 swtdr34mz (NIQUE D0) */
+ * Copyright (C) 2026 swtdr34mz (SÜDPOL 1A) */
 #include "Look.h"
 #include "BinaryData.h"
 
@@ -477,9 +477,9 @@ void drawLabel(Graphics &g, const String &s, Rectangle<float> r, float size, Jus
 
 void drawLogo(Graphics &g, Rectangle<float> r)
 {
-    /* NIQUE in heavy white, D0 boxed */
+    /* SÜDPOL in heavy white, 1A boxed */
     auto f = font(Face::logo, r.getHeight() * 0.95f).withExtraKerningFactor(-0.02f);
-    String a = "NIQUE";
+    String a = String(CharPointer_UTF8("S\xc3\x9c" "DPOL"));
     float wa = GlyphArrangement::getStringWidth(f, a);
     g.setColour(Colours::black.withAlpha(0.25f));
     g.setFont(f);
@@ -490,7 +490,7 @@ void drawLogo(Graphics &g, Rectangle<float> r)
     g.fillRoundedRectangle(box, 4.0f);
     g.setColour(col::accent);
     g.setFont(font(Face::logo, r.getHeight() * 0.78f));
-    g.drawText("D0", box, Justification::centred, false);
+    g.drawText("1A", box, Justification::centred, false);
 }
 
 void drawTag(Graphics &g, Rectangle<float> r)

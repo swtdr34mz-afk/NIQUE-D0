@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0
- * Copyright (C) 2026 swtdr34mz (NIQUE D0) */
+ * Copyright (C) 2026 swtdr34mz (SÜDPOL 1A) */
 #include "PluginEditor.h"
 #include "PanelDialog.h"
 #include "PatchFolderIO.h"

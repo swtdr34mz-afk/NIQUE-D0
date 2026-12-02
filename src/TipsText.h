@@ -1,4 +1,4 @@
-/* the tooltips' words, from the NIQUE D0 manual (swtdr34mz-afk.github.io/manuals/nique-d0/).
+/* the tooltips' words, from the SÜDPOL 1A manual (swtdr34mz-afk.github.io/manuals/nique-d0/).
    Made by the manual tools: edit the manual's words there, not here. */
 #pragma once
 #include "SwtdHelp.h"

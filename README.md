@@ -1,15 +1,17 @@
-# NIQUE D0
+# SÜDPOL 1A
+
+*(until December 2026: SÜDPOL 1A)*
 
 A virtual-analogue lead synthesizer as a plugin: **VST3** and **AU** for the Mac (Apple Silicon and Intel in one
 file), **VST3** for Windows, and a **standalone app** for both. After the idea of the Nord Lead A1. By
 **swtdr34mz**.
 
-![NIQUE D0](docs/panel.png)
+![SÜDPOL 1A](docs/panel.png)
 
 The **4:3** key (top right) lays the panel out for smaller screens: the vibrato goes under the LFO, the arpeggiator,
 voice mode, amp envelope and the effects lie down in two rows below the oscillators and the filter; the key again goes back.
 
-![NIQUE D0, 4:3](docs/panel-4x3.png)
+![SÜDPOL 1A, 4:3](docs/panel-4x3.png)
 
 One synth part with 24 voices (in a DAW: one instance per part, instead of the A1's four slots):
 
@@ -36,7 +38,7 @@ One synth part with 24 voices (in a DAW: one instance per part, instead of the A
   takes each one. 25 parameters can morph. CLEAR clears the morph picked.
 - **MUTATE / RANDOM:** a near relative of the sound / anything at all. With a morph picked they make a morph.
   **LIKE** keeps the sound as it is now (up to 50, kept with the project); the arrows go back to them.
-  **INIT** starts from a plain saw. **STORE** saves your own presets (Documents/NIQUE D0/Presets).
+  **INIT** starts from a plain saw. **STORE** saves your own presets (Documents/SUEDPOL 1A/Presets).
 
 **Sound:** the voices run at 4 times the host's rate (OVERSAMPLING: 2x light on the CPU, 4x, 8x for the final
 mix; half that from 88.2 kHz up), down through half-band filters. Each voice drifts a few cents and has its own
@@ -47,26 +49,26 @@ ladder never), and every knob move is smoothed. The effects read their delay lin
 
 ## Installing on the Mac
 
-1. Download `NIQUED0-<version>-macOS.zip` (under *Actions* → the latest run → *Artifacts*, or under *Releases*) and unzip it.
+1. Download `SUEDPOL-1A-<version>-macOS.zip` (under *Actions* → the latest run → *Artifacts*, or under *Releases*) and unzip it.
 2. Copy the plugins into these folders (in Finder: *Go* → *Go to Folder…*, paste the path):
-   - `NIQUE D0.vst3` to `~/Library/Audio/Plug-Ins/VST3`
-   - `NIQUE D0.component` to `~/Library/Audio/Plug-Ins/Components`
+   - `SUEDPOL 1A.vst3` to `~/Library/Audio/Plug-Ins/VST3`
+   - `SUEDPOL 1A.component` to `~/Library/Audio/Plug-Ins/Components`
 3. The plugin is not registered with Apple, so macOS blocks it at first ("damaged" or "cannot be opened"). Open
    *Terminal* (in *Applications* → *Utilities*), paste this line and press Return:
 
    ```
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/NIQUE\ D0.vst3 ~/Library/Audio/Plug-Ins/Components/NIQUE\ D0.component
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SUEDPOL\ 1A.vst3 ~/Library/Audio/Plug-Ins/Components/SUEDPOL\ 1A.component
    ```
 
 4. Start Ableton Live. In *Settings* → *Plug-Ins*, turn on *Use Audio Units v2* and/or *Use VST3 Plug-ins (System
-   Folders)*, then *Rescan*. NIQUE D0 is under *Plug-ins* → *swtdr34mz*.
+   Folders)*, then *Rescan*. SÜDPOL 1A is under *Plug-ins* → *swtdr34mz*.
 
 ## Installing on Windows
 
-Unzip `NIQUED0-<version>-Windows.zip` and copy `NIQUE D0.vst3` to `C:\Program Files\Common Files\VST3`. The standalone app
-`NIQUE D0.exe` runs without a DAW.
+Unzip `SUEDPOL-1A-<version>-Windows.zip` and copy `SUEDPOL 1A.vst3` to `C:\Program Files\Common Files\VST3`. The standalone app
+`SUEDPOL 1A.exe` runs without a DAW.
 
-**Linux (Bitwig, Reaper, Ardour, ...):** Die `.tar.gz` entpacken. `NIQUE D0.vst3` nach `~/.vst3/` kopieren, `NIQUE D0.lv2` nach `~/.lv2/`. Die App `NIQUE D0` startet auch ohne DAW. 64 Bit, gebaut auf Ubuntu 22.04.
+**Linux (Bitwig, Reaper, Ardour, ...):** Die `.tar.gz` entpacken. `SUEDPOL 1A.vst3` nach `~/.vst3/` kopieren, `SUEDPOL 1A.lv2` nach `~/.lv2/`. Die App `SUEDPOL 1A` startet auch ohne DAW. 64 Bit, gebaut auf Ubuntu 22.04.
 
 **Section zoom:** click a section's name (OSCILLATORS or FILTER) and that section fills the window, sharp and fully playable. The X, ESC, a click beside it or on its name again brings the whole panel back.
 
@@ -91,7 +93,7 @@ JUCE 8 comes from GitHub (or `-DNQ_JUCE_DIR=/path/to/JUCE`). The engine's tests 
 GitHub Actions builds Windows and the Mac on every push (the zips are the run's *Artifacts*; a tag `v*` puts them
 in a release).
 
-Code: MPL-2.0. Fonts: Fira Sans, Anonymous Pro (SIL OFL). NIQUE D0 is an independent project, not affiliated with
+Code: MPL-2.0. Fonts: Fira Sans, Anonymous Pro (SIL OFL). SÜDPOL 1A is an independent project, not affiliated with
 Clavia; Nord and Nord Lead are their trademarks.
 
 - **Tooltips:** hold the mouse over a control: its name and one line on what it does. The **?** opens the manual and switches the tooltips off and on (for all swtdr34mz plugins).

@@ -1,4 +1,4 @@
-# Builds NIQUE D0 for Windows (VST3, Standalone) and the Mac (VST3, AU, Standalone; Apple Silicon and Intel) and Linux (VST3, LV2, Standalone) on every push. The zips are under the run's "Artifacts"; a tag v* (or a release published on GitHub) also puts them
+# Builds SUEDPOL 1A for Windows (VST3, Standalone) and the Mac (VST3, AU, Standalone; Apple Silicon and Intel) and Linux (VST3, LV2, Standalone) on every push. The zips are under the run's "Artifacts"; a tag v* (or a release published on GitHub) also puts them
 # in its release.
 # Mac runners are scarce (a few at a time for the whole account): the Mac builds only on a release (tag, release,
 # manual run) and on every pull request from this repository (so automerge merges only after a green Mac) - not on every push.
@@ -102,7 +102,7 @@ jobs:
             try { Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip; Expand-Archive pluginval.zip -DestinationPath pluginval; break }
             catch { if ($i -eq 6) { throw }; Start-Sleep -Seconds 10 }
           }
-          $p = Start-Process -FilePath pluginval/pluginval.exe -ArgumentList '--strictness-level','8','--timeout-ms','600000','--output-dir','pluginval-log','--validate','"build/NiqueD0_artefacts/Release/VST3/NIQUE D0.vst3"' -Wait -PassThru -NoNewWindow
+          $p = Start-Process -FilePath pluginval/pluginval.exe -ArgumentList '--strictness-level','8','--timeout-ms','600000','--output-dir','pluginval-log','--validate','"build/NiqueD0_artefacts/Release/VST3/SUEDPOL 1A.vst3"' -Wait -PassThru -NoNewWindow
           Get-ChildItem pluginval-log -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName | Select-Object -Last 60 }
           if ($p.ExitCode -ne 0) { throw "pluginval failed ($($p.ExitCode))" }
 
@@ -118,11 +118,11 @@ jobs:
         shell: pwsh
         run: |
           $a = "build/NiqueD0_artefacts/Release"
-          $o = "NIQUED0-Windows"
+          $o = "SUEDPOL-1A-Windows"
           New-Item -ItemType Directory -Force $o | Out-Null
-          Copy-Item -Recurse "$a/VST3/NIQUE D0.vst3" $o/
+          Copy-Item -Recurse "$a/VST3/SUEDPOL 1A.vst3" $o/
           Copy-Item README.md $o/
-          Compress-Archive -Path $o -DestinationPath NIQUED0-Windows.zip
+          Compress-Archive -Path $o -DestinationPath SUEDPOL-1A-Windows.zip
 
       - name: auval (macOS)
         # the Audio Unit checked as Logic and Ableton check it (informative: a failure here does not stop the build)
@@ -131,7 +131,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R "build/NiqueD0_artefacts/Release/AU/NIQUE D0.component" ~/Library/Audio/Plug-Ins/Components/
+          cp -R "build/NiqueD0_artefacts/Release/AU/SUEDPOL 1A.component" ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar || true
           auval -v aumu Nqd0 Swtd
 
@@ -140,11 +140,11 @@ jobs:
         shell: bash
         run: |
           a="build/NiqueD0_artefacts/Release"
-          o=NIQUED0-macOS
+          o=SUEDPOL-1A-macOS
           mkdir -p $o
-          cp -R "$a/VST3/NIQUE D0.vst3" "$a/AU/NIQUE D0.component" "$a/Standalone/NIQUE D0.app" $o/
+          cp -R "$a/VST3/SUEDPOL 1A.vst3" "$a/AU/SUEDPOL 1A.component" "$a/Standalone/SUEDPOL 1A.app" $o/
           for b in $o/*.vst3 $o/*.component $o/*.app; do codesign --force --deep -s - "$b"; done
-          lipo -info "$o/NIQUE D0.vst3/Contents/MacOS/NIQUE D0"
+          lipo -info "$o/SUEDPOL 1A.vst3/Contents/MacOS/SUEDPOL 1A"
           cp README.md $o/
           ditto -c -k --sequesterRsrc --keepParent $o $o.zip
           # the installer: VST3, AU and app in their folders, no xattr step (packaging/macos/build_pkg.sh)
@@ -161,7 +161,7 @@ jobs:
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
           unzip -q pluginval.zip
           for i in 1 2 3; do
-            xvfb-run -a ./pluginval --strictness-level 8 --timeout-ms 600000 --validate "build/NiqueD0_artefacts/Release/VST3/NIQUE D0.vst3" && exit 0
+            xvfb-run -a ./pluginval --strictness-level 8 --timeout-ms 600000 --validate "build/NiqueD0_artefacts/Release/VST3/SUEDPOL 1A.vst3" && exit 0
             echo "::warning::pluginval try $i did not pass"
           done
           exit 1
@@ -171,9 +171,9 @@ jobs:
         shell: bash
         run: |
           a="build/NiqueD0_artefacts/Release"
-          o=NIQUED0-Linux
+          o=SUEDPOL-1A-Linux
           mkdir -p $o
-          cp -R "$a/VST3/NIQUE D0.vst3" "$a/LV2/NIQUE D0.lv2" "$a/Standalone/NIQUE D0" $o/
+          cp -R "$a/VST3/SUEDPOL 1A.vst3" "$a/LV2/SUEDPOL 1A.lv2" "$a/Standalone/SUEDPOL 1A" $o/
           cp README.md $o/
           tar czf $o.tar.gz $o
 
@@ -192,11 +192,11 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NIQUED0-${{ matrix.name }}
+          name: SUEDPOL-1A-${{ matrix.name }}
           path: |
-            NIQUED0-*.zip
-            NIQUED0-*.tar.gz
-            NIQUED0-*.pkg
+            SUEDPOL-1A-*.zip
+            SUEDPOL-1A-*.tar.gz
+            SUEDPOL-1A-*.pkg
 
       - name: release
         if: (startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'release' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')) || inputs.release_tag != ''
@@ -204,9 +204,9 @@ jobs:
         with:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           files: |
-            NIQUED0-*.zip
-            NIQUED0-*.tar.gz
-            NIQUED0-*.pkg
+            SUEDPOL-1A-*.zip
+            SUEDPOL-1A-*.tar.gz
+            SUEDPOL-1A-*.pkg
 
   # a release whose Mac build never got a Mac (GitHub's Macs of that kind all busy): the Mac again, on the other kind
   mac-fallback:

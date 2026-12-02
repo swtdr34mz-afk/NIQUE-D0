@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MPL-2.0
- * Copyright (C) 2026 swtdr34mz (NIQUE D0) */
-/* NIQUE D0 as a plugin (VST3, AU on the Mac) and a standalone app: the engine (dsp/nique.h), all its parameters for
+ * Copyright (C) 2026 swtdr34mz (SÜDPOL 1A) */
+/* SÜDPOL 1A as a plugin (VST3, AU on the Mac) and a standalone app: the engine (dsp/nique.h), all its parameters for
  * the host (automation, saved with the project), its programs as the host's programs (the factory's, then your own:
- * files in Documents/NIQUE D0/Presets), MIDI in (notes, pitch bend, the mod wheel, sustain, CC 120/121/123), the
+ * files in Documents/SUEDPOL 1A/Presets), MIDI in (notes, pitch bend, the mod wheel, sustain, CC 120/121/123), the
  * host's tempo and position (MST CLK). And the sound's own tools: INIT, MUTATE, RANDOMIZE, LIKE. */
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -24,7 +24,7 @@ public:
     juce::AudioProcessorEditor *createEditor() override;
     bool hasEditor() const override { return true; }
 
-    const juce::String getName() const override { return "NIQUE D0"; }
+    const juce::String getName() const override { return JucePlugin_Name; }
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
     bool isMidiEffect() const override { return false; }
@@ -108,7 +108,7 @@ private:
 
 public:
     /* the phone remote (swtd-remote/): the main controls from a phone on the Wi-Fi */
-    swtd::remote::Remote remote{"NIQUE D0", juce::Colour(0xffe46a1c), this};
+    swtd::remote::Remote remote{juce::String(juce::CharPointer_UTF8("S\xc3\x9c" "DPOL 1A")), juce::Colour(0xffe46a1c), this};
 
 private:
     void setupRemote();
