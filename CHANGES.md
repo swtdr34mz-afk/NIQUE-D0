@@ -7,7 +7,9 @@ raises the version, renames "## Unreleased" to it, builds the downloads into the
 Discord post follow.
 
 ## Unreleased
-- [minor] New name: NIQUE D0 is now SÜDPOL 1A (files: SUEDPOL 1A). Your projects still open it, and your saved presets move over to the new folder by themselves. Thanks to the French user who told us what the old name means in French!
+
+## 1.7.0
+- New name: NIQUE D0 is now SÜDPOL 1A (files: SUEDPOL 1A). Your projects still open it, and your saved presets move over to the new folder by themselves. Thanks to the French user who told us what the old name means in French!
 
 ## 1.6.0
 - The classic panel is back - the one you liked, in a new coat: SIGNAL ORANGE or PETROL. Switch between them with the two swatches beside PHONE at the bottom; your choice is saved with the project.
