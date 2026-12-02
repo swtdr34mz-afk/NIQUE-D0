@@ -17,6 +17,7 @@ public:
     explicit NiqueEditor(NiqueProcessor &);
     ~NiqueEditor() override;
     void resized() override;
+    void placeHelp();
     bool sized = false;                      /* (resizes during the constructor keep nothing) */
     void paint(juce::Graphics &) override {}
 

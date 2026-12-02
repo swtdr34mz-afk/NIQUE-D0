@@ -7,6 +7,10 @@ raises the version, renames "## Unreleased" to it, builds the downloads into the
 Discord post follow.
 
 ## Unreleased
+- [minor] The classic panel is back - the one you liked, in a new coat: SIGNAL ORANGE or PETROL. Switch between them with the two swatches beside PHONE at the bottom; your choice is saved with the project.
+- The section names sit on tabs in the panel colour, the FREQ knob wears it too, and the LEDs and displays glow amber (orange) or ice blue (petrol).
+- A pitch wheel beside the mod wheel, and in NORMAL the AMP ENV now sits next to the oscillators, the MOD ENV right beside the filter it drives.
+- Small fixes: POLY / MONO / LEGATO no longer crowd the VOICE MODE name, and the ? button in 4:3 sits cleanly in the bottom strip.
 
 ## 1.5.3
 - Fix: the window opens at the size you left it at again. The screen check from the last update shrank it too eagerly; now it only steps in when the window really would not fit on your screen. (Thanks Mywpmusic for the report!)

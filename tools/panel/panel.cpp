@@ -56,6 +56,7 @@ int main(int argc, char **argv)
     NiqueProcessor proc;
     const bool compact = argc > 3 && String(argv[3]) == "43";
     proc.uiLayout = compact ? 1 : 0;
+    proc.uiPalette = argc > 4 && String(argv[4]) == "petrol" ? 1 : 0;   /* (nq_panel out.png 1 normal|43 petrol) */
     std::unique_ptr<AudioProcessorEditor> ed(proc.createEditor());
     if (compact)
         ed->setSize(NiqueEditor::WC, NiqueEditor::HC);
