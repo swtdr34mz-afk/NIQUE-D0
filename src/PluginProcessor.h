@@ -91,6 +91,7 @@ public:
     std::atomic<float> wheelPos{0.0f}, bendPos{0.5f}, lfoLevel{0.0f}, outLevel{0.0f};
     std::atomic<int> voices{0};
     std::atomic<int> uiLayout{0};          /* 0 NORMAL (wide), 1 4:3 */
+    std::atomic<int> uiPalette{0};         /* 0 SIGNAL ORANGE, 1 PETROL */
     std::atomic<float> uiScale{-1.0f};    /* the window's size (-1: never set: as large as the screen allows) */
     std::atomic<bool> panicRequest{false};
 
@@ -107,7 +108,7 @@ private:
 
 public:
     /* the phone remote (swtd-remote/): the main controls from a phone on the Wi-Fi */
-    swtd::remote::Remote remote{"NIQUE D0", juce::Colour(0xff2fd8cc), this};
+    swtd::remote::Remote remote{"NIQUE D0", juce::Colour(0xffe46a1c), this};
 
 private:
     void setupRemote();

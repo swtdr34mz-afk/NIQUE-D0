@@ -97,7 +97,6 @@ void NiqueEditor::Page::paint(Graphics &g)
                           e.getPointOnCircumference(7.0f, a - MathConstants<float>::pi * 0.85f));
             cg.fillPath(p);
         }
-        drawPatina(cg, getLocalBounds().toFloat());
         const float pw = (float)getWidth(), ph = (float)getHeight();
         drawTag(cg, {pw - 250.0f, ph - 34.0f, 230.0f, 26.0f});
         drawLabel(cg, U("VIRTUAL ANALOG LEAD SYNTHESIZER  ·  swtdr34mz"), {24.0f, ph - 32.0f, 420.0f, 22.0f}, 11.0f,
@@ -226,8 +225,42 @@ void NiqueEditor::place(bool compact)
     page.repaint();
 }
 
+/* the colour switch, in the strip at the bottom: two swatches, SIGNAL ORANGE and PETROL, the one in use ringed */
+struct ColourSwitch : juce::Component, juce::SettableTooltipClient
+{
+    std::function<int()> current;
+    std::function<void(int)> pick;
+    ColourSwitch() { setTooltip("Panel colour: orange or petrol"); setMouseCursor(MouseCursor::PointingHandCursor); }
+    void paint(Graphics &g) override
+    {
+        auto r = getLocalBounds().toFloat().reduced(0.5f);
+        g.setColour(Colour(0xff1e1f21));
+        g.fillRoundedRectangle(r, r.getHeight() * 0.5f);
+        g.setColour(Colours::white.withAlpha(0.18f));
+        g.drawRoundedRectangle(r, r.getHeight() * 0.5f, 0.8f);
+        const Colour sw[2] = {Colour(0xffee7a24), Colour(0xff2287b3)};
+        const float d = r.getHeight() - 8.0f;
+        for (int k = 0; k < 2; k++) {
+            auto c = Rectangle<float>(d, d).withCentre({r.getX() + r.getWidth() * (k == 0 ? 0.3f : 0.7f), r.getCentreY()});
+            g.setGradientFill(ColourGradient(sw[k].brighter(0.25f), c.getX(), c.getY(), sw[k].darker(0.35f), c.getRight(), c.getBottom(), false));
+            g.fillEllipse(c);
+            if (current && current() == k) {
+                g.setColour(Colours::white);
+                g.drawEllipse(c.expanded(2.0f), 1.4f);
+            }
+        }
+    }
+    void mouseDown(const MouseEvent &e) override
+    {
+        if (pick)
+            pick(e.position.x < (float)getWidth() * 0.5f ? 0 : 1);
+    }
+};
+
 NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
 {
+    col::setPalette(proc.uiPalette.load());
+    look.paletteChanged();
     setLookAndFeel(&look);
     ui.touched = [this](RangedAudioParameter &rp) { touched(rp); };
     auto &a = proc.apvts;
@@ -294,7 +327,7 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     add(new ActionKey("VELOCITY", [this](const ModifierKeys &) { ui.morph = ui.morph == 2 ? 0 : 2; page.repaint(); },
                       [this] { return ui.morph == 2 ? 1.0f : 0.0f; }), {106, 94, 70, 54});
     add(new ActionKey("CLEAR", [this](const ModifierKeys &) { proc.clearMorph(ui.morph); }), {64, 154, 72, 40});
-    text({20, 196, 160, 30}, "pick one, then turn knobs:\nthe amber arc is where it goes", 9.5f);
+    text({20, 196, 160, 30}, "pick one, then turn knobs:\nthe green arc is where it goes", 9.5f);
     section({22, 236, 156, 92}, "OCTAVE SHIFT", true);
     auto *oct = a.getParameter("octave");
     for (int k = 0; k < 5; k++)
@@ -330,7 +363,7 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     /* -------------------------------------------------------------------------- VOICE MODE --- */
     section({196, 310, 200, 238}, "VOICE MODE", false, {361, r2, 310, 170});
     knob("glide", "GLIDE", {204, 330, 70, 84}, {367, r2 + 30, 78, 98});
-    sel("voice_mode", {"POLY", "MONO", "LEGATO"}, {284, 326, 104, 90}, "MODE", {447, r2 + 28, 86, 132});
+    sel("voice_mode", {"POLY", "MONO", "LEGATO"}, {290, 336, 98, 90}, "MODE", {447, r2 + 28, 86, 132});
     sel("unison", {"OFF", "1", "2", "3"}, {206, 424, 80, 114}, "UNISON", {535, r2 + 28, 56, 132});
     {
         auto *bend = add(new Endless(a, "bend", ui, [](int c) { return c == 0 ? String("oFF") : c == 15 ? String("-12") : c == 16 ? String("-24") : String(PARAMS[BEND].choices[c]); },
@@ -360,12 +393,13 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     knob("vib_amt", "AMOUNT", {500, 470, 64, 70});
 
     /* ----------------------------------------------------------------------------- MOD ENV --- */
-    section({580, 72, 118, 476}, "MOD ENV");
-    knob("menv_a", "ATTACK", {588, 92, 102, 104});
-    knob("menv_d", "DECAY", {588, 204, 102, 104});
-    knob("menv_r", "RELEASE", {588, 316, 102, 104});
-    key("menv_inv", "INVERT", {590, 440, 48, 54});
-    key("menv_vel", "VEL", {642, 440, 48, 54});
+    /* (NORMAL: after the FILTER, the AMP ENV here; 4:3 as before) */
+    section({1422, 72, 118, 476}, "MOD ENV", false, {383, 120, 118, 476});
+    knob("menv_a", "ATTACK", {1430, 92, 102, 104}, {391, 140, 102, 104});
+    knob("menv_d", "DECAY", {1430, 204, 102, 104}, {391, 252, 102, 104});
+    knob("menv_r", "RELEASE", {1430, 316, 102, 104}, {391, 364, 102, 104});
+    key("menv_inv", "INVERT", {1432, 440, 48, 54}, {393, 488, 48, 54});
+    key("menv_vel", "VEL", {1484, 440, 48, 54}, {445, 488, 48, 54});
 
     /* ------------------------------------------------------------------------- OSCILLATORS --- */
     section({706, 72, 400, 476}, "OSCILLATORS");
@@ -426,11 +460,11 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     }
 
     /* ----------------------------------------------------------------------------- AMP ENV --- */
-    section({1422, 72, 118, 476}, "AMP ENV", false, {679, r2, 538, 170});   /* (4:3: the second row's rest) */
-    knob("aenv_a", "ATTACK", {1430, 92, 102, 104}, {697, r2 + 18, 130, 146});
-    knob("aenv_d", "DECAY", {1430, 204, 102, 104}, {847, r2 + 18, 130, 146});
-    knob("aenv_r", "RELEASE", {1430, 316, 102, 104}, {997, r2 + 18, 130, 146});
-    key("aenv_vel", "VEL", {1456, 440, 50, 54}, {1145, r2 + 52, 56, 54});
+    section({580, 72, 118, 476}, "AMP ENV", false, {679, r2, 538, 170});   /* (4:3: the second row's rest) */
+    knob("aenv_a", "ATTACK", {588, 92, 102, 104}, {697, r2 + 18, 130, 146});
+    knob("aenv_d", "DECAY", {588, 204, 102, 104}, {847, r2 + 18, 130, 146});
+    knob("aenv_r", "RELEASE", {588, 316, 102, 104}, {997, r2 + 18, 130, 146});
+    key("aenv_vel", "VEL", {614, 440, 50, 54}, {1145, r2 + 52, 56, 54});
 
     /* ---------------------------------------------------------------------------------- FX --- */
     section({1548, 72, 136, 236}, "FX", false, {23, r3, 300, 170});
@@ -471,6 +505,22 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
 
     /* PHONE: the phone remote's QR code, in the strip beside the model line (the page owns it, like the rest) */
     add(proc.remote.makeButton(juce::Colour(0xff1e1f21), juce::Colour(0xffc4c7cb)).release(), {400, 568, 92, 22}, {400, 970, 92, 22});
+    {   /* the panel's colour, beside it */
+        auto *cs = new ColourSwitch();
+        cs->current = [this] { return proc.uiPalette.load(); };
+        cs->pick = [this](int k) {
+            proc.uiPalette = k;
+            col::setPalette(k);
+            look.paletteChanged();
+            page.dropCache();
+            repaint();
+            for (auto *c : getChildren())
+                c->repaint();
+            std::function<void(Component *)> all = [&](Component *c) { c->repaint(); for (auto *k2 : c->getChildren()) all(k2); };
+            all(&page);
+        };
+        add(cs, {584, 568, 56, 22}, {500, 970, 56, 22});
+    }
     for (auto *c : page.getChildren())
         if (dynamic_cast<Lamp *>(c) || dynamic_cast<Wheel *>(c))
             live.push_back(c);
@@ -483,8 +533,7 @@ NiqueEditor::NiqueEditor(NiqueProcessor &p) : AudioProcessorEditor(&p), proc(p)
     timerCallback();
     startTimerHz(30);
     addAndMakeVisible(help);
-    help.place(0.3f, 0.963f, 0.016f);
-    swtd::fitToScreen(*this);   /* never larger than the screen it opens on */
+    placeHelp();
     tips.setFinder([this](juce::Component &c, juce::Point<int> pt) -> swtd::Found {
         juce::ignoreUnused(c, pt);
         swtd::Found f;
@@ -501,9 +550,17 @@ NiqueEditor::~NiqueEditor()
     setLookAndFeel(nullptr);
 }
 
+void NiqueEditor::placeHelp()
+{
+    if (getHeight() * 2 > getWidth())        /* (4:3: down in the strip, clear of the plate's edge) */
+        help.place(0.29f, 0.977f, 0.016f);
+    else
+        help.place(0.3f, 0.963f, 0.016f);
+}
+
 void NiqueEditor::resized()
 {
-    help.place(0.3f, 0.963f, 0.016f);
+    placeHelp();
     float s = (float)getWidth() / (float)(page.compact ? WC : W);
     zoom.resized();                          /* (the page's scale, or the zoomed section's) */
     if (!sized)

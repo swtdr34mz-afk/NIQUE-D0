@@ -177,7 +177,7 @@ private:
 class Lamp : public juce::Component
 {
 public:
-    Lamp(std::function<float()> level, juce::Colour c = col::led) : level(std::move(level)), colour(c)
+    Lamp(std::function<float()> level, juce::Colour c = juce::Colour())   /* (none: the palette's LED colour) */ : level(std::move(level)), colour(c)
     {
         setInterceptsMouseClicks(false, false);
     }
