@@ -7,6 +7,7 @@ raises the version, renames "## Unreleased" to it, builds the downloads into the
 Discord post follow.
 
 ## Unreleased
+- Fix: Phone remote times out on some Windows PCs. The QR code could carry the address of Windows' Mobile Hotspot instead of your Wi-Fi. The plugin now picks the Wi-Fi first, and a new Network button in the PHONE panel switches to the next address if your PC has several. (Thanks Mywpmusic for the report!)
 
 ## 1.7.0
 - New name: NIQUE D0 is now SÜDPOL 1A (files: SUEDPOL 1A). Your projects still open it, and your saved presets move over to the new folder by themselves. Thanks to the French user who told us what the old name means in French!
