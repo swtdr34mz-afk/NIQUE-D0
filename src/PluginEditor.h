@@ -53,6 +53,7 @@ private:
     void programMenu();
     void saveProgram();
     void touched(juce::RangedAudioParameter &);
+    swtd::ParamWatch watch;  /* (controller and automation moves show in the display too) */
 
     NiqueProcessor &proc;
     juce::SharedResourcePointer<nq::UiResources> resources;   /* (before the page: freed after it) */
